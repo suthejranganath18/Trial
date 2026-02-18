@@ -1,0 +1,297 @@
+
+Threads (Users)
+Samplers
+Listeners
+Config Element
+Assertions
+Timers
+Pre Processors
+Post Processors
+Controllers
+
+-----------------------------------------------------------------------------------------------------------------------
+
+JMeter Notes (Performance Testing)
+
+JMeter — Performance Testing Tool
+
+GUI-based performance testing tool.
+
+Why JMeter?
+
+Simulates multiple users
+
+Open-source and free
+
+Protocol support:
+
+HTTP / HTTPS
+
+JDBC
+
+REST APIs
+
+Easy integration with Java
+
+Reporting support
+
+Other Performance Testing Tools
+LoadRunner
+
+Paid tool
+
+Enterprise-level solution
+
+Supports more protocols
+
+Advanced reporting
+
+Gatling
+
+Developer-focused tool
+
+Faster execution
+
+k6
+
+JavaScript-based performance testing tool
+
+Code-driven testing
+
+Locust
+
+Python-based performance testing tool
+
+Python scripting
+
+JMeter Terminologies
+1. Test Plan
+
+Main container of everything.
+
+Defines:
+
+what to test
+
+how to test
+
+how many users
+
+2. Thread Group (Number of Users)
+
+Represents virtual users.
+
+Contains:
+
+Number of users = number of threads
+
+Ramp-up time = how fast users start
+
+Loop count = number of times execution repeats
+
+3. Sampler
+
+Sampler = actual request sent to the server
+
+Common samplers:
+
+HTTP Request Sampler
+
+Used for:
+
+Web applications
+
+REST APIs
+
+JDBC Request
+
+Used for:
+
+Database performance testing
+
+FTP Request
+
+Used for:
+
+File upload
+
+File download
+
+Java Request
+
+Runs custom Java code.
+
+SOAP/XML Request
+
+Used for web services.
+
+4. JMeter Reports / Listeners
+
+Used to show performance test results.
+
+View Results Tree
+
+Shows:
+
+request
+
+response
+
+headers
+
+response body
+
+Used mainly for debugging.
+
+Summary Report
+
+Shows:
+
+average response time
+
+max response time
+
+min response time
+
+error %
+
+Aggregate Report
+
+Most popular report.
+
+Shows:
+
+average
+
+median
+
+error %
+
+90% line
+
+Simple Data Writer
+
+Stores results in a file.
+
+Example:
+
+results.jtl
+
+Graph Results
+
+Shows performance in graph form.
+
+Response Time Graph
+
+Shows response time changes during test execution.
+
+5. Assertions
+
+Assertions = validation checks
+
+Examples:
+
+response contains expected text
+
+response code is correct
+
+6. Timer
+
+Timer = delay between requests
+
+7. Pre-Processors
+
+Execute before the sampler (request) runs.
+
+Used to prepare data for the request (example: generate token, modify request values).
+
+Example:
+Generate a session ID before sending a login request.
+
+8. Post-Processors
+
+Execute after the sampler (request) completes.
+
+Used to extract or process response data (example: extract session ID, parse response).
+
+Example:
+Extract a token from API response using Regular Expression Extractor.
+
+9. Controllers
+
+Used to control the flow of request execution.
+
+Decide how and when samplers run (looping, conditions, grouping).
+
+Example controllers:
+
+Loop Controller
+
+If Controller
+
+Transaction Controller
+
+Think of JMeter like this:
+
+Thread Group = users
+
+Sampler = request
+
+Listener = result
+
+Timer = delay
+
+Assertion = validation
+
+Config = settings
+
+
+Test Plan
+ └── Thread Group (Virtual Users)
+      ├── Config Elements (optional)
+      │     ├── HTTP Header Manager
+      │     ├── CSV Data Set Config
+      │     └── Cookie Manager
+      │
+      ├── Controllers (optional)
+      │     ├── Loop Controller
+      │     ├── If Controller
+      │     └── Transaction Controller
+      │
+      ├── Pre-Processors (optional)
+      │     └── Prepare request data
+      │
+      ├── Sampler (Request)
+      │     ├── HTTP Request
+      │     ├── JDBC Request
+      │     └── Java Request
+      │
+      ├── Post-Processors (optional)
+      │     └── Extract response data
+      │
+      ├── Assertions (optional)
+      │     └── Validate response
+      │
+      ├── Timers (optional)
+      │     └── Delay between requests
+      │
+      └── Listeners (Results)
+            ├── View Results Tree
+            ├── Summary Report
+            └── Aggregate Report
+
+
+
+Thread Group
+   ↓
+Config Elements
+   ↓
+Pre-Processor
+   ↓
+Sampler (Request)
+   ↓
+Post-Processor
+   ↓
+Assertions
+   ↓
+Listeners (Results)
